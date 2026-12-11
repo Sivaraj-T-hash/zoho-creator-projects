@@ -1,0 +1,1624 @@
+/*
+ * Author       : Sivaraj T
+ * Generated on : 11-Dec-2026 16:46:40
+ * Version      : 1.0
+ */
+ application "Book Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Book_Issue
+		{
+			displayname = "Book Issue"
+			success message = "Issue Booked Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Issue_ID
+			(
+    			type = autonumber
+				displayname = "Issue ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member
+			(
+				type = picklist	
+				values  = Member_Registration.ID
+    			displayformat = [" " + Name.prefix + " " + Name.first_name + " " + Name.last_name + " " + Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Management
+			(
+				type = picklist	
+				displayname = "Book Management"
+				values  = Book_Management.ID
+    			displayformat = [Book_Title]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issue_Date
+			(
+    			type = date
+				displayname = "Issue Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Enter the data"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Due_Date
+			(
+    			type = date
+				displayname = "Due Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Return
+			(
+				type = picklist	
+				displayname = "Book Return"
+				values  = Book_Return.ID
+    			bidirectional = Book_Issue
+    			displayformat = [Return_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issue_Status
+			(
+				type = picklist
+				displayname = "Issue Status"
+				maxchar = 100
+				values = {"Issued","Returned","OverDue"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Book"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Management
+		{
+			displayname = "Book Management"
+			success message = "Book Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Book_ID
+			(
+    			type = autonumber
+				displayname = "Book ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Title
+			(
+    			type = text
+				displayname = "Book Title"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Author_Name
+			(
+    			type = text
+				displayname = "Author Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Categories
+			(
+				type = picklist	
+				values  = Categories.ID
+    			displayformat = [Categories]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Total_Copies
+			(
+				type = number
+				displayname = "Total Copies"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Available_Copies
+			(
+				type = number
+				displayname = "Available Copies"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Return
+		{
+			displayname = "Book Return"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Return_ID
+			(
+    			type = autonumber
+				displayname = "Return ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Issue
+			(
+				type = picklist	
+				displayname = "Book Issue"
+				values  = Book_Issue.ID
+    			bidirectional = Book_Return
+    			displayformat = [Issue_ID]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Return_Date
+			(
+    			type = date
+				displayname = "Return Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Book_Condition
+			(
+				type = picklist
+				displayname = "Book Condition"
+				maxchar = 100
+				values = {"Good","Damaged","Lost"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Late_Return
+			(
+    			type = checkbox
+				displayname = "Late Return"
+				initial value = false
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				values  = Book_Issue.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Categories
+		{
+			success message = "Category Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Categories
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fine_Management
+		{
+			displayname = "Fine Management"
+			success message = "Fine Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Fine_ID
+			(
+    			type = autonumber
+				displayname = "Fine ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue_Record
+			(
+				type = picklist	
+				displayname = "Issue Record"
+				values  = Book_Issue.ID
+    			displayformat = [Issue_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Name
+			(
+				type = picklist	
+				displayname = "Member Name"
+				values  = Member_Registration.ID
+    			displayformat = [" " + Name.prefix + " " + Name.first_name + " " + Name.last_name + " " + Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fine_Amount
+			(
+				displayname = "Fine Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fine_Reason
+			(
+    			type = text
+				displayname = "Fine Reason"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = picklist
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Completed","Pending","Over Due"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Date
+			(
+    			type = date
+				displayname = "Payment Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Member_Registration
+		{
+			displayname = "Member Registration"
+			success message = "Member Registration Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Member_ID
+			(
+    			type = autonumber
+				displayname = "Member ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Member_Type
+			(
+				type = picklist	
+				displayname = "Member Type"
+				values  = Member_Type.ID
+    			displayformat = [Member_type]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Member_Type
+		{
+			displayname = "Member Type"
+			success message = "Member Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Member_type
+			(
+    			type = text
+				displayname = "Member type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Book_Management1
+		{
+			displayName = "Book Management"
+			show all rows from Book_Management    
+			(
+				Book_ID as "Book ID"
+				Book_Title as "Book Title"
+				Author_Name as "Author Name"
+				Total_Copies as "Total Copies"
+				Available_Copies as "Available Copies"
+				Categories
+			)
+
+		}
+		default list Categories1
+		{
+			displayName = "Categories"
+			show all rows from Categories    
+			(
+				Categories
+			)
+
+		}
+		default list Member_Registrations
+		{
+			displayName = "Member Registrations"
+			show all rows from Member_Registration    
+			(
+				Name 
+				Member_ID as "Member ID"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber
+				)
+				Email
+				Registration_Date as "Registration Date"
+				Status
+				Member_Type as "Member Type"
+			)
+
+		}
+		default list Member_Types
+		{
+			displayName = "Member Types"
+			show all rows from Member_Type    
+			(
+				Member_type as "Member type"
+			)
+
+		}
+		default list Book_Issues
+		{
+			displayName = "Book Issues"
+			show all rows from Book_Issue    
+			(
+				Issue_ID as "Issue ID"
+				Member
+				Book_Management as "Book Management"
+				Issue_Date as "Issue Date"
+				Due_Date as "Due Date"
+				Issue_Status as "Issue Status"
+				Book_Return as "Book Return"
+			)
+
+		}
+		default list Book_Return1
+		{
+			displayName = "Book Return"
+			show all rows from Book_Return    
+			(
+				Return_ID as "Return ID"
+				Book_Issue as "Book Issue"
+				Book_Condition as "Book Condition"
+				Return_Date as "Return Date"
+				Late_Return as "Late Return"
+			)
+
+		}
+		default list Fine_Management1
+		{
+			displayName = "Fine Management"
+			show all rows from Fine_Management    
+			(
+				Fine_ID as "Fine ID"
+				Issue_Record as "Issue Record"
+				Member_Name as "Member Name"
+				Fine_Amount as "Fine Amount"
+				Fine_Reason as "Fine Reason"
+				Payment_Status as "Payment Status"
+				Payment_Date as "Payment Date"
+			)
+
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Automatic_Fine_Calculatio as "Automatic Fine Calculation"
+			{
+				type =  form
+				form = Book_Return
+
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Book_Issue != null)
+										{
+											issue_record = Book_Issue[ID == input.Book_Issue];
+											due_date = issue_record.Due_Date;
+											return_date = input.Return_Date;
+											overdue_days = due_date.daysBetween(return_date);
+											if(overdue_days > 0)
+											{
+												fine_amount = overdue_days * 5;
+												insert into Fine_Management
+												[
+													Issue_Record=input.Book_Issue
+													Member_Name=issue_record.Member
+													Fine_Amount=fine_amount
+													Fine_Reason="Late Return"
+													Payment_Status="Pending"
+													Added_User=zoho.loginuser
+												]
+											}
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Book_Issue != null)
+										{
+											issue_record = Book_Issue[ID == input.Book_Issue];
+											due_date = issue_record.Due_Date;
+											return_date = input.Return_Date;
+											overdue_days = due_date.daysBetween(return_date);
+											if(overdue_days > 0)
+											{
+												fine_amount = overdue_days * 5;
+												insert into Fine_Management
+												[
+													Issue_Record=input.Book_Issue
+													Member_Name=issue_record.Member
+													Fine_Amount=fine_amount
+													Fine_Reason="Late Return"
+													Payment_Status="Pending"
+													Added_User=zoho.loginuser
+												]
+											}
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "BM"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Book_Issue
+			{
+				label placement = left
+			}
+			form Book_Management
+			{
+				label placement = left
+			}
+			form Book_Return
+			{
+				label placement = left
+			}
+			form Categories
+			{
+				label placement = left
+			}
+			form Fine_Management
+			{
+				label placement = left
+			}
+			form Member_Registration
+			{
+				label placement = left
+			}
+			form Member_Type
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Book_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								Book_Title as "Book Title"
+								Author_Name as "Author Name"
+								Total_Copies as "Total Copies"
+								Available_Copies as "Available Copies"
+								Categories
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Book_ID as "Book ID"
+								Book_Title as "Book Title"
+								Author_Name as "Author Name"
+								Total_Copies as "Total Copies"
+								Available_Copies as "Available Copies"
+								Categories
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Categories1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Categories
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Categories
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Member_Registrations
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Name
+								Member_ID as "Member ID"
+								Phone_Number as "Phone"
+								Email
+								Registration_Date as "Registration Date"
+								Status
+								Member_Type as "Member Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Name
+								Member_ID as "Member ID"
+								Phone_Number as "Phone"
+								Email
+								Registration_Date as "Registration Date"
+								Status
+								Member_Type as "Member Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Member_Types
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_type as "Member type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Member_type as "Member type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Book_Issues
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book_Management as "Book Management"
+								Issue_Date as "Issue Date"
+								Due_Date as "Due Date"
+								Issue_Status as "Issue Status"
+								Book_Return as "Book Return"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Issue_ID as "Issue ID"
+								Member
+								Book_Management as "Book Management"
+								Issue_Date as "Issue Date"
+								Due_Date as "Due Date"
+								Issue_Status as "Issue Status"
+								Book_Return as "Book Return"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Book_Return1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Return_ID as "Return ID"
+								Book_Issue as "Book Issue"
+								Book_Condition as "Book Condition"
+								Return_Date as "Return Date"
+								Late_Return as "Late Return"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Return_ID as "Return ID"
+								Book_Issue as "Book Issue"
+								Book_Condition as "Book Condition"
+								Return_Date as "Return Date"
+								Late_Return as "Late Return"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Fine_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Issue_Record as "Issue Record"
+								Member_Name as "Member Name"
+								Fine_Amount as "Fine Amount"
+								Fine_Reason as "Fine Reason"
+								Payment_Status as "Payment Status"
+								Payment_Date as "Payment Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fine_ID as "Fine ID"
+								Issue_Record as "Issue Record"
+								Member_Name as "Member Name"
+								Fine_Amount as "Fine Amount"
+								Fine_Reason as "Fine Reason"
+								Payment_Status as "Payment Status"
+								Payment_Date as "Payment Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Book_Management
+				{
+					icon = "education-books-46"
+				}
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				form  Categories
+				{
+					icon = "design-2-selection"
+				}
+				form  Member_Registration
+				{
+					icon = "design-window-paragraph"
+				}
+				form  Member_Type
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				form  Book_Issue
+				{
+					icon = "education-book-open"
+				}
+				form  Book_Return
+				{
+					icon = "education-book-open"
+				}
+				report Categories1
+				{
+					icon = "tech-desktop"
+				}
+				report Member_Types
+				{
+					icon = "tech-desktop"
+				}
+				form  Fine_Management
+				{
+					icon = "education-books-46"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Book_Management
+				{
+					displayname = "Book Management"
+					icon = "education-books-46"
+					report Book_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Member_Registrations
+				{
+					displayname = "Member Registrations"
+					icon = "business-businessman-03"
+					report Member_Registrations
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Issues
+				{
+					displayname = "Issues"
+					icon = "design-bug"
+					report Book_Issues
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Book_Return
+				{
+					displayname = "Book Return"
+					icon = "education-book-open"
+					report Book_Return1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Fine_Management
+				{
+					displayname = "Fine Management"
+					icon = "education-books-46"
+					report Fine_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
