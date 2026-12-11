@@ -1,0 +1,2720 @@
+/*
+ * Author       : Sivaraj T
+ * Generated on : 11-Dec-2026 03:18:06
+ * Version      : 1.0
+ */
+ application "Student Managaement System"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Attendance_Management
+		{
+			displayname = "Attendance Management"
+			success message = "Attendance Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Student_Name
+			(
+				type = picklist	
+				displayname = "Student Name"
+				values  = Student_Registration.ID
+    			displayformat = [" " + Student_Name.prefix + " " + Student_Name.first_name + " " + Student_Name.last_name + " " + Student_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Attendance_Date
+			(
+    			type = date
+				displayname = "Attendance Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Attendance_Status
+			(
+				type = picklist
+				displayname = "Attendance Status"
+				maxchar = 100
+				values = {"Present","Absent","Late","On Duty"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Blood_Group
+		{
+			displayname = "Blood Group"
+			success message = "Blood Group Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Blood_Group
+			(
+    			type = text
+				displayname = "Blood Group"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Course_Management
+		{
+			displayname = "Course Management"
+			success message = "Course Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Course_ID
+			(
+    			type = text
+				displayname = "Course ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Course_Name
+			(
+    			type = text
+				displayname = "Course Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Department_Management
+		{
+			displayname = "Department Management"
+			success message = "Department Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Department_ID
+			(
+    			type = text
+				displayname = "Department ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Department_Name
+			(
+    			type = name
+				displayname = "Department Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Head_of_Department
+			(
+				type = picklist	
+				displayname = "Head of Department"
+				values  = Faculty_Registration.ID
+    			displayformat = [" " + Faculty_Name.prefix + " " + Faculty_Name.first_name + " " + Faculty_Name.last_name + " " + Faculty_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Designation
+		{
+			success message = "Designation Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Designation
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Exam_Type
+		{
+			displayname = "Exam Type"
+			success message = "Exam Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Ex
+			(
+    			type = text
+				displayname = "Exam Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Faculty_Registration
+		{
+			displayname = "Faculty Registration"
+			success message = "Faculty Registration Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Faculty_ID
+			(
+    			type = text
+				displayname = "Faculty ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Faculty_Name
+			(
+    			type = name
+				displayname = "Faculty Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email_Address
+			(
+    			type = email
+				displayname = "Email Address"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","female","Other"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Date_of_Birth
+			(
+    			type = date
+				displayname = "Date of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Designation
+			(
+				type = picklist	
+				values  = Designation.ID
+    			displayformat = [Designation]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department_Name
+			(
+				type = picklist	
+				displayname = "Department Name"
+				values  = Department_Management.ID
+    			displayformat = [" " + Department_Name.prefix + " " + Department_Name.first_name + " " + Department_Name.last_name + " " + Department_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Qualification
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Experience_Years
+			(
+				type = number
+				displayname = "Experience (Years)"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Joining_Date
+			(
+    			type = date
+				displayname = "Joining Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Faculty_Status
+			(
+				type = picklist
+				displayname = "Faculty Status"
+				maxchar = 100
+				values = {"Active","Inactive","Resigned"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fee_Management
+		{
+			displayname = "Fee Management"
+			success message = "Fee Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Fee_ID
+			(
+    			type = autonumber
+				displayname = "Fee ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_Name
+			(
+				type = picklist	
+				displayname = "Student Name"
+				values  = Student_Registration.ID
+    			displayformat = [" " + Student_Name.prefix + " " + Student_Name.first_name + " " + Student_Name.last_name + " " + Student_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fee_Type
+			(
+				type = picklist	
+				displayname = "Fee Type"
+				values  = Fee_Type.ID
+    			displayformat = [Fee_Type]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = picklist	
+				displayname = "Payment Status"
+				values  = Fee_Status.ID
+    			displayformat = [Fees_Status]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fee_Status
+		{
+			displayname = "Fee Status"
+			success message = "Fee Status Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Fees_Status
+			(
+    			type = text
+				displayname = "Fee Status"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Fee_Type
+		{
+			displayname = "Fee Type"
+			success message = "Fee Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Fee_Type
+			(
+    			type = text
+				displayname = "Fee Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Marks_Management
+		{
+			displayname = "Marks Management"
+			success message = "Marks Management Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_Registration
+			(
+				type = picklist	
+				displayname = "Student Registration"
+				values  = Student_Registration.ID
+    			displayformat = [" " + Student_Name.prefix + " " + Student_Name.first_name + " " + Student_Name.last_name + " " + Student_Name.suffix]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Exam_Type
+			(
+				type = picklist	
+				displayname = "Exam Type"
+				values  = Exam_Type.ID
+    			displayformat = [Ex]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Subject_Name
+			(
+    			type = text
+				displayname = "Subject Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Marks_Obtained
+			(
+				type = number
+				displayname = "Marks Obtained"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Section
+		{
+			success message = "Section Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Section1
+			(
+    			type = text
+				displayname = "Section"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Student_Registration
+		{
+			displayname = "Student Registration"
+			success message = "Student Registration Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_ID
+			(
+    			type = text
+				displayname = "Student ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_Name
+			(
+    			type = name
+				displayname = "Student Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Date_of_Birth
+			(
+    			type = date
+				displayname = "Date of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","Female","Other"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Blood_Group
+			(
+				type = picklist	
+				displayname = "Blood Group"
+				values  = Blood_Group.ID
+    			displayformat = [Blood_Group]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email_Address
+			(
+    			type = email
+				displayname = "Email Address"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Course
+			(
+				type = picklist	
+				values  = Course_Management.ID
+    			displayformat = [Course_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department_Name
+			(
+				type = picklist	
+				displayname = "Department Name"
+				values  = Department_Management.ID
+    			displayformat = [" " + Department_Name.prefix + " " + Department_Name.first_name + " " + Department_Name.last_name + " " + Department_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Year_of_Study
+			(
+				type = picklist
+				displayname = "Year of Study"
+				maxchar = 100
+				values = {"1st Year","2nd Year","3rd Year","4thYear"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = picklist	
+				displayname = "Section"
+				values  = Section.ID
+    			displayformat = [Section1]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Semester
+			(
+				type = picklist
+				maxchar = 100
+				values = {"1","2","3","45","5","6","7","8"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Admission_Date
+			(
+    			type = date
+				displayname = "Admission Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Admission_Number
+			(
+    			type = text
+				displayname = "Admission Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Parent_Name
+			(
+    			type = name
+				displayname = "Parent Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Parent_Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Parent Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Parent_Email
+			(
+    			type = email
+				displayname = "Parent Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Parent_Occupation
+			(
+    			type = text
+				displayname = "Parent Occupation"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_Photo
+			(
+    			type = image
+				displayname = "Student Photo"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Student_Status
+			(
+				type = picklist
+				displayname = "Student Status"
+				maxchar = 100
+				values = {"Active","Inactive","Graduated"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Student_Registrations
+		{
+			displayName = "Student Registrations"
+			show all rows from Student_Registration    
+			(
+				Student_Name  as "Student Name"
+				Date_of_Birth as "Date of Birth"
+				Gender
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber
+				)
+				Email_Address as "Email Address"
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Year_of_Study as "Year of Study"
+				Semester
+				Admission_Date as "Admission Date"
+				Admission_Number as "Admission Number"
+				Parent_Name  as "Parent Name"
+				Parent_Phone_Number as "Parent Phone Number"
+				(
+					displayformat = plainnumber
+				)
+				Parent_Email as "Parent Email"
+				Parent_Occupation as "Parent Occupation"
+				Student_Photo as "Student Photo"
+				Student_Status as "Student Status"
+				Student_ID as "Student ID"
+				Department_Name as "Department Name"
+				Course
+				Blood_Group as "Blood Group"
+				Section1 as "Section"
+			)
+
+		}
+		default list Faculty_Registrations
+		{
+			displayName = "Faculty Registrations"
+			show all rows from Faculty_Registration    
+			(
+				Faculty_ID as "Faculty ID"
+				Faculty_Name  as "Faculty Name"
+				Email_Address as "Email Address"
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber
+				)
+				Gender
+				Date_of_Birth as "Date of Birth"
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Qualification
+				Joining_Date as "Joining Date"
+				Experience_Years as "Experience (Years)"
+				Faculty_Status as "Faculty Status"
+				Department_Name as "Department Name"
+				Designation
+			)
+
+		}
+		default list Department_Management1
+		{
+			displayName = "Department Management"
+			show all rows from Department_Management    
+			(
+				Department_ID as "Department ID"
+				Department_Name  as "Department Name"
+				Head_of_Department as "Head of Department"
+			)
+
+		}
+		default list Course_Management1
+		{
+			displayName = "Course Management"
+			show all rows from Course_Management    
+			(
+				Course_ID as "Course ID"
+				Course_Name as "Course Name"
+			)
+
+		}
+		default list Attendance_Management1
+		{
+			displayName = "Attendance Management"
+			show all rows from Attendance_Management    
+			(
+				Student_Name as "Student Name"
+				Attendance_Date as "Attendance Date"
+				Attendance_Status as "Attendance Status"
+			)
+
+		}
+		default list Marks_Management1
+		{
+			displayName = "Marks Management"
+			show all rows from Marks_Management    
+			(
+				Student_Registration as "Student Registration"
+				Subject_Name as "Subject Name"
+				Marks_Obtained as "Marks Obtained"
+				Exam_Type as "Exam Type"
+			)
+
+		}
+		default list Fee_Management1
+		{
+			displayName = "Fee Management"
+			show all rows from Fee_Management    
+			(
+				Fee_ID as "Fee ID"
+				Student_Name as "Student Name"
+				Amount
+				Fee_Type as "Fee Type"
+				Payment_Status as "Payment Status"
+			)
+
+		}
+		default list All_Blood_Groups
+		{
+			displayName = "All Blood Groups"
+			show all rows from Blood_Group    
+			(
+				Blood_Group as "Blood Group"
+			)
+
+		}
+		default list All_Sections
+		{
+			displayName = "All Sections"
+			show all rows from Section    
+			(
+				Section1 as "Section"
+			)
+
+		}
+		default list All_Designations
+		{
+			displayName = "All Designations"
+			show all rows from Designation    
+			(
+				Designation
+			)
+
+		}
+		default list All_Exam_Types
+		{
+			displayName = "All Exam Types"
+			show all rows from Exam_Type    
+			(
+				Ex as "Exam Type"
+			)
+
+		}
+		default list All_Fee_Types
+		{
+			displayName = "All Fee Types"
+			show all rows from Fee_Type    
+			(
+				Fee_Type as "Fee Type"
+			)
+
+		}
+		default list All_Fee_Statuses
+		{
+			displayName = "All Fee Statuses"
+			show all rows from Fee_Status    
+			(
+				Fees_Status as "Fee Status"
+			)
+
+		}
+	}
+
+
+
+
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "SMS"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Attendance_Management
+			{
+				label placement = left
+			}
+			form Blood_Group
+			{
+				label placement = left
+			}
+			form Course_Management
+			{
+				label placement = left
+			}
+			form Department_Management
+			{
+				label placement = left
+			}
+			form Designation
+			{
+				label placement = left
+			}
+			form Exam_Type
+			{
+				label placement = left
+			}
+			form Faculty_Registration
+			{
+				label placement = left
+			}
+			form Fee_Management
+			{
+				label placement = left
+			}
+			form Fee_Status
+			{
+				label placement = left
+			}
+			form Fee_Type
+			{
+				label placement = left
+			}
+			form Marks_Management
+			{
+				label placement = left
+			}
+			form Section
+			{
+				label placement = left
+			}
+			form Student_Registration
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Student_Registrations
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Name as "Student Name"
+								Date_of_Birth as "Date of Birth"
+								Gender
+								Phone_Number1 as "Phone Number"
+								Email_Address as "Email Address"
+								Student_ID as "Student ID"
+								Blood_Group as "Blood Group"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Name as "Student Name"
+								Date_of_Birth as "Date of Birth"
+								Gender
+								Phone_Number1 as "Phone Number"
+								Email_Address as "Email Address"
+								Address
+								Year_of_Study as "Year of Study"
+								Semester
+								Admission_Date as "Admission Date"
+								Admission_Number as "Admission Number"
+								Parent_Name as "Parent Name"
+								Parent_Phone_Number as "Parent Phone Number"
+								Parent_Email as "Parent Email"
+								Parent_Occupation as "Parent Occupation"
+								Student_Photo as "Student Photo"
+								Student_Status as "Student Status"
+								Student_ID as "Student ID"
+								Department_Name as "Department Name"
+								Course
+								Blood_Group as "Blood Group"
+								Section1 as "Section"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Faculty_Registrations
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Faculty_ID as "Faculty ID"
+								Faculty_Name as "Faculty Name"
+								Email_Address as "Email Address"
+								Phone_Number1 as "Phone Number"
+								Gender
+								Date_of_Birth as "Date of Birth"
+								Address
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Faculty_ID as "Faculty ID"
+								Faculty_Name as "Faculty Name"
+								Email_Address as "Email Address"
+								Phone_Number1 as "Phone Number"
+								Gender
+								Date_of_Birth as "Date of Birth"
+								Address
+								Qualification
+								Joining_Date as "Joining Date"
+								Experience_Years as "Experience (Years)"
+								Faculty_Status as "Faculty Status"
+								Department_Name as "Department Name"
+								Designation
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Department_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Department_ID as "Department ID"
+								Department_Name as "Department Name"
+								Head_of_Department as "Head of Department"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Department_ID as "Department ID"
+								Department_Name as "Department Name"
+								Head_of_Department as "Head of Department"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Course_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Course_ID as "Course ID"
+								Course_Name as "Course Name"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Course_ID as "Course ID"
+								Course_Name as "Course Name"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Attendance_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Name as "Student Name"
+								Attendance_Date as "Attendance Date"
+								Attendance_Status as "Attendance Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Name as "Student Name"
+								Attendance_Date as "Attendance Date"
+								Attendance_Status as "Attendance Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Marks_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Registration as "Student Registration"
+								Subject_Name as "Subject Name"
+								Marks_Obtained as "Marks Obtained"
+								Exam_Type as "Exam Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Student_Registration as "Student Registration"
+								Subject_Name as "Subject Name"
+								Marks_Obtained as "Marks Obtained"
+								Exam_Type as "Exam Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Fee_Management1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fee_ID as "Fee ID"
+								Student_Name as "Student Name"
+								Amount
+								Fee_Type as "Fee Type"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fee_ID as "Fee ID"
+								Student_Name as "Student Name"
+								Amount
+								Fee_Type as "Fee Type"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Blood_Groups
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Blood_Group as "Blood Group"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Blood_Group as "Blood Group"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Sections
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Section1 as "Section"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Section1 as "Section"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Designations
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Designation
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Designation
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Exam_Types
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Ex as "Exam Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Ex as "Exam Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Fee_Types
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fee_Type as "Fee Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fee_Type as "Fee Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Fee_Statuses
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fees_Status as "Fee Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Fees_Status as "Fee Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				form  Student_Registration
+				{
+					icon = "education-pencil-47"
+				}
+				form  Faculty_Registration
+				{
+					icon = "business-businessman-03"
+				}
+				form  Department_Management
+				{
+					icon = "education-books-46"
+				}
+				form  Course_Management
+				{
+					icon = "education-books-46"
+				}
+				form  Attendance_Management
+				{
+					icon = "health-notebook"
+				}
+				form  Marks_Management
+				{
+					icon = "education-books-46"
+				}
+				form  Fee_Management
+				{
+					icon = "education-books-46"
+				}
+				form  Blood_Group
+				{
+					icon = "design-2-group"
+				}
+				report All_Blood_Groups
+				{
+					icon = "tech-desktop"
+				}
+				form  Section
+				{
+					icon = "location-route-close"
+				}
+				report All_Sections
+				{
+					icon = "tech-desktop"
+				}
+				form  Designation
+				{
+					icon = "health-heartbeat-16"
+				}
+				report All_Designations
+				{
+					icon = "tech-desktop"
+				}
+				form  Exam_Type
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				report All_Exam_Types
+				{
+					icon = "tech-desktop"
+				}
+				form  Fee_Type
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				report All_Fee_Types
+				{
+					icon = "tech-desktop"
+				}
+				form  Fee_Status
+				{
+					icon = "health-heartbeat-16"
+				}
+				report All_Fee_Statuses
+				{
+					icon = "tech-desktop"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+					report Student_Registrations
+					{
+						icon = "tech-desktop"
+					}
+				section Faculty_Registrations
+				{
+					displayname = "Faculty Registrations"
+					icon = "business-businessman-03"
+					report Faculty_Registrations
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Department_Management
+				{
+					displayname = "Department Management"
+					icon = "education-books-46"
+					report Department_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Course_Management
+				{
+					displayname = "Course Management"
+					icon = "education-books-46"
+					report Course_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Attendance_Management
+				{
+					displayname = "Attendance Management"
+					icon = "health-notebook"
+					report Attendance_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Marks_Management
+				{
+					displayname = "Marks Management"
+					icon = "education-books-46"
+					report Marks_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Fee_Management
+				{
+					displayname = "Fee Management"
+					icon = "education-books-46"
+					report Fee_Management1
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
