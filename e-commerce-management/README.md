@@ -15,14 +15,14 @@ Built during my internship at AgaramSoft Technologies.
 
 ## Screenshots
 
-![Admin overview](./admin-overview.png)
+![Admin overview](./images/admin-overview.png)
 
-- [Categories](./categories.png)
-- [Delivery schedule](./delivery-schedule.png)
-- [Inventory alerts](./inventory-alerts.png)
-- [Inventory status](./inventory-status.png)
-- [Monthly sales](./monthly-sales.png)
-- [Payment status](./payment-status.png)
-- [Product price list](./product-price-list.png)
-- [Product sales](./product-sales.png)
-- [Storefront](./storefront.png)
+- [Categories](./images/categories.png)
+- [Delivery schedule](./images/delivery-schedule.png)
+- [Inventory alerts](./images/inventory-alerts.png)
+- [Inventory status](./images/inventory-status.png)
+- [Monthly sales](./images/monthly-sales.png)
+- [Payment status](./images/payment-status.png)
+- [Product price list](./images/product-price-list.png)
+- [Product sales](./images/product-sales.png)
+- [Storefront](./images/storefront.png)
