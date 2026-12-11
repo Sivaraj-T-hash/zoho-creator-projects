@@ -1,0 +1,5385 @@
+/*
+ * Author       : Sivaraj T
+ * Generated on : 11-Dec-2026 12:20:34
+ * Version      : 1.0
+ */
+ application "E-Commerce Management System"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Category
+		{
+			success message = "Category Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			unique Category_Code
+			(
+    			type = text
+				displayname = "Category Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Category_Name
+			(
+    			type = text
+				displayname = "Category Name"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Name used to group related products."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Category_Description
+			(
+    			type = textarea
+				displayname = "Category Description"
+				height = 100px
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Provide a brief overview of the product category."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Category_Image
+			(
+    			type = image
+				displayname = "Category Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Upload an image representing the category."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Created_Date
+			(
+    			type = date
+				displayname = "Created Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Date on which the category was created."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Category_Status
+			(
+				type = picklist
+				displayname = "Category Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Indicates whether the category is active or inactive."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Customer
+		{
+			success message = "Customer Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Code
+			(
+    			type = text
+				displayname = "Customer Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Phone
+			(
+    			type = phonenumber
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Used for delivery and customer support."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","Female","Others","Prefer not to say"}
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Optional customer information."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Provide the customer's delivery address."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Date the customer joined the platform."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customer
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Enter the customer's first and last name."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			must have unique Email
+			(
+    			type = email
+				maxchar = 80
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Used for order confirmations and communication."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			must have unique Date_of_Birth
+			(
+    			type = date
+				displayname = "Date of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Used for birthday offers."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Customer_Type
+			(
+				type = picklist
+				displayname = "Type"
+				maxchar = 100
+				values = {"Regular","Premium"}
+				initial value = "Regular"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Determines customer membership type."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","InActive"}
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Indicates whether the customer account is active."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Inventory
+		{
+			success message = "Inventory Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Inventory_Code
+			(
+    			type = text
+				displayname = "Inventory Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Stock_Quantity
+			(
+				type = number
+				displayname = "Stock Quantity"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Warehouse_Location
+			(
+				type = picklist
+				displayname = "Warehouse Location"
+				maxchar = 100
+				values = {"Chennai","Coimbatore","Bengaluru"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Stock_Status
+			(
+				type = picklist
+				displayname = "Stock Status"
+				maxchar = 100
+				values = {"Instock","Low Stock","Out of Stock"}
+				initial value = "Out of Stock"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product_Name
+			(
+				type = picklist	
+				displayname = "Product"
+				values  = Product.ID
+    			displayformat = [Product_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Reorder_Level
+			(
+				type = number
+				displayname = "Reorder Level"
+				initial value = 10
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Last_Restocked_Date
+			(
+    			type = date
+				displayname = "Last Restocked Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Order
+		{
+			success message = "Order Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Order_ID
+			(
+    			type = autonumber
+				displayname = "Order ID"
+				start index = 7001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer
+			(
+				type = picklist	
+				values  = Customer.ID
+    			displayformat = [" " + Customer.prefix + " " + Customer.first_name + " " + Customer.last_name + " " + Customer.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order_Date
+			(
+    			type = date
+				displayname = "Order Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order_Items
+			(
+				type = grid
+				displayname = "Order Items"
+				values  = Order_Items.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Subtotal
+			(
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Discount
+			(
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Shipping_Charge
+			(
+				displayname = "Shipping Charge"
+				type = INR
+				format = commadotindian
+				initial value = 50
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Grand_Total
+			(
+				type = decimal
+				displayname = "Grand Total"
+	 			row = 3
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Subtotal - input.Discount + input.Shipping_Charge
+    						visibility = true
+    			)
+			)
+			Order_Status
+			(
+				type = picklist
+				displayname = "Order Status"
+				maxchar = 100
+				values = {"Pending","Confirmed","Shipped","Delivered","Cancelled"}
+				initial value = "Pending"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Order_Code
+			(
+    			type = text
+				displayname = "Order Code"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Order_Items
+		{
+			displayname = "Order Items"
+			success message = "Order Item Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Order_Item_Code
+			(
+    			type = text
+				displayname = "Order Item Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product
+			(
+				type = picklist	
+				values  = Product.ID
+    			displayformat = [Product_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Unit_Price
+			(
+				displayname = "Unit Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amount
+			(
+				type = decimal
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Unit_Price * input.Quantity
+    						visibility = true
+    			)
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Payment
+		{
+			success message = "Payment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Payment_Code
+			(
+    			type = text
+				displayname = "Payment Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order
+			(
+				type = picklist	
+				values  = Order.ID
+    			displayformat = [Order_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payable_Amount
+			(
+				displayname = "Payable Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Paid_Amount
+			(
+				displayname = "Paid Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Balance_Amount
+			(
+				type = decimal
+				displayname = "Balance Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Payable_Amount - input.Paid_Amount
+    						visibility = true
+    			)
+			)
+			Payment_Method
+			(
+				type = picklist
+				displayname = "Payment Method"
+				maxchar = 100
+				values = {"UPI","Credit Card","Debit Card","Net Banking","Cash on Delivery"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_ID
+			(
+    			type = text
+				displayname = "Transaction ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Date
+			(
+    			type = date
+				displayname = "Payment Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = picklist
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Pending","Paid","Partially Paid"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Product
+		{
+			success message = "Product Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Product_Code
+			(
+    			type = text
+				displayname = "Product Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Product_SKU
+			(
+    			type = text
+				displayname = "Product SKU"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Supplier
+			(
+				type = picklist	
+				values  = Supplier.ID
+    			displayformat = [Company_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product_Description
+			(
+    			type = textarea
+				displayname = "Product Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Cost_Price
+			(
+				displayname = "Cost Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Added_Date
+			(
+    			type = date
+				displayname = "Added Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product_Name
+			(
+    			type = text
+				displayname = "Product Name"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Category
+			(
+				type = picklist	
+				values  = Category.ID
+    			displayformat = [Category_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Brand
+			(
+    			type = text
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Product_Image
+			(
+    			type = image
+				displayname = "Product Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Selling_Price
+			(
+				displayname = "Selling Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Product_Status
+			(
+				type = picklist
+				displayname = "Product Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Review
+		{
+			success message = "Review Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Order
+			(
+				type = picklist	
+				values  = Order.ID
+    			displayformat = [Order_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer
+			(
+				type = picklist	
+				values  = Customer.ID
+    			displayformat = [" " + Customer.prefix + " " + Customer.first_name + " " + Customer.last_name + " " + Customer.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product
+			(
+				type = picklist	
+				values  = Product.ID
+    			displayformat = [Product_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Rating
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"5","4","3","2","1"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Title
+			(
+    			type = text
+				displayname = "Review Title"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Description
+			(
+    			type = textarea
+				displayname = "Review Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Image
+			(
+    			type = image
+				displayname = "Review Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Date
+			(
+    			type = date
+				displayname = "Review Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Status
+			(
+				type = picklist
+				displayname = "Review Status"
+				maxchar = 100
+				values = {"Pending","Approved","Rejected"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Code
+			(
+    			type = text
+				displayname = "Review Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sequence_Master
+		{
+			displayname = "Sequence Master"
+			success message = "Sequence Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Code
+			(
+    			type = text
+				displayname = "Customer Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Category_Code
+			(
+    			type = text
+				displayname = "Category Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Supplier_Code
+			(
+    			type = text
+				displayname = "Supplier Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Code
+			(
+    			type = text
+				displayname = "Product Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Inventory_Code
+			(
+    			type = text
+				displayname = "Inventory Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order_Item_Code
+			(
+    			type = text
+				displayname = "Order Item Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order_Code
+			(
+    			type = text
+				displayname = "Order Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Code
+			(
+    			type = text
+				displayname = "Payment Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Shipping_Code
+			(
+    			type = text
+				displayname = "Shipping Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Review_Code
+			(
+    			type = text
+				displayname = "Review Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_ID
+			(
+				type = number
+				displayname = "Customer ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Category_ID
+			(
+				type = number
+				displayname = "Category ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Supplier_ID
+			(
+				type = number
+				displayname = "Supplier ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Product_ID
+			(
+				type = number
+				displayname = "Product ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Inventory_ID
+			(
+				type = number
+				displayname = "Inventory ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Order_Item_ID
+			(
+				type = number
+				displayname = "Order Item ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Order_ID
+			(
+				type = number
+				displayname = "Order ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Payment_ID
+			(
+				type = number
+				displayname = "Payment ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Shipping_ID
+			(
+				type = number
+				displayname = "Shipping ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Review_ID
+			(
+				type = number
+				displayname = "Review ID"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		properties
+		{
+			total entries
+			{
+				allowed count = 1
+			}
+		}
+		}
+		form Shipping
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Shipping_Code
+			(
+    			type = text
+				displayname = "Shipping Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Courier_Service
+			(
+				type = picklist
+				displayname = "Courier Service"
+				maxchar = 100
+				values = {"Ecom Express","India Post","Blue Dart","DTDC","Delhivery"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Shipping_Date
+			(
+    			type = date
+				displayname = "Shipping Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Actual_Delivery_Date
+			(
+    			type = date
+				displayname = "Actual Delivery Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order
+			(
+				type = picklist	
+				values  = Order.ID
+    			displayformat = [Order_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Tracking_Number
+			(
+    			type = text
+				displayname = "Tracking Number"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Expected_Delivery_Date
+			(
+    			type = date
+				displayname = "Expected Delivery Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Shipping_Status
+			(
+				type = picklist
+				displayname = "Shipping Status"
+				maxchar = 100
+				values = {"Pending","Packed","Shipped","In Transit","Out for Delivery","Delivered","Returned"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Supplier
+		{
+			success message = "Supplier Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Supplier_Code
+			(
+    			type = text
+				displayname = "Supplier Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Contact_Person
+			(
+    			type = name
+				displayname = "Contact Person"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Person responsible for supplier communication."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Email_Address
+			(
+    			type = email
+				displayname = "Email Address"
+				maxchar = 80
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Used for purchase and business communication."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Used to contact the supplier."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Date the supplier joined the platform."
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Company_Name
+			(
+    			type = text
+				displayname = "Company Name"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Official name of the supplier company."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			unique GST_Number
+			(
+    			type = text
+				displayname = "GST Number"
+				maxchar = 15
+    			description
+    			[
+    				type = tooltip
+    			 	message = "GST registration number of the supplier, if applicable."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Supplier_Address
+			(
+    			type = address
+				displayname = "Supplier Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Official business address of the supplier."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			must have Supplier_Type
+			(
+				type = picklist
+				displayname = "Supplier Type"
+				maxchar = 100
+				values = {"Manufacturer","Wholesaler","Distributor"}
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Identifies the supplier's business category."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Supplier_Status
+			(
+				type = picklist
+				displayname = "Supplier Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+    			description
+    			[
+    				type = tooltip
+    			 	message = "Indicates current supplier availability for business."
+    			]
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Customers
+		{
+			displayName = "Customers"
+			show all rows from Customer    
+			(
+				Customer 
+				Email
+				Phone
+				(
+					displayformat = plainnumber
+				)
+				Gender
+				Date_of_Birth as "Date of Birth"
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Customer_Type as "Type"
+				Registration_Date as "Registration Date"
+				Status
+				Customer_Code as "Customer Code"
+			)
+
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (Status == "InActive")
+				fields = [Customer_Type]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list Categories
+		{
+			displayName = "Categories"
+			show all rows from Category    
+			(
+				Category_Name as "Category Name"
+				Category_Description as "Category Description"
+				Category_Image as "Category Image"
+				Created_Date as "Created Date"
+				Category_Status as "Category Status"
+				Category_Code as "Category Code"
+			)
+
+			conditional formatting
+			(
+				"Active"
+				{
+				condition = (Category_Status == "Active")
+				fields = [Category_Status]
+				format = "background-color:#4ea64c;"
+				}
+				"inactive"
+				{
+				condition = (Category_Status == "Inactive")
+				fields = [Category_Status]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list Suppliers
+		{
+			displayName = "Suppliers"
+			show all rows from Supplier    
+			(
+				Company_Name as "Company Name"
+				Contact_Person  as "Contact Person"
+				Email_Address as "Email Address"
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber
+				)
+				GST_Number as "GST Number"
+				Supplier_Address  as "Supplier Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Supplier_Type as "Supplier Type"
+				Registration_Date as "Registration Date"
+				Supplier_Status as "Supplier Status"
+				Supplier_Code as "Supplier Code"
+			)
+
+			conditional formatting
+			(
+				"Active"
+				{
+				condition = (Supplier_Status == "Active")
+				fields = [Supplier_Code]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"Active"
+				{
+				condition = (Supplier_Status == "Inactive")
+				fields = [Supplier_Code]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list All_Products
+		{
+			displayName = "Products"
+			show all rows from Product    
+			(
+				Product_Name as "Product Name"
+				Product_SKU as "Product SKU"
+				Category
+				Supplier
+				Brand
+				Product_Description as "Product Description"
+				Cost_Price as "Cost Price"
+				Selling_Price as "Selling Price"
+				Added_Date as "Added Date"
+				Product_Status as "Product Status"
+				Product_Image as "Product Image"
+				Product_Code as "Product Code"
+			)
+
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (Product_Status == "Active")
+				fields = [Product_Code]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting"
+				{
+				condition = (Product_Status == "Inactive")
+				fields = [Product_Code]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list All_Inventories
+		{
+			displayName = "Inventories"
+			show all rows from Inventory    
+			(
+				Product_Name as "Product"
+				Stock_Quantity as "Stock Quantity"
+				Reorder_Level as "Reorder Level"
+				Warehouse_Location as "Warehouse Location"
+				Last_Restocked_Date as "Last Restocked Date"
+				Stock_Status as "Stock Status"
+				Remarks
+				Inventory_Code as "Inventory Code"
+			)
+
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (Stock_Status == "Instock")
+				fields = [Inventory_Code]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting"
+				{
+				condition = (Stock_Status == "Low Stock")
+				fields = [Inventory_Code]
+				format = "color:#333;background-color:#f1c40f;"
+				}
+				"New Formatting"
+				{
+				condition = (Stock_Status == "Out of Stock")
+				fields = [Inventory_Code]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list Order_Items1
+		{
+			displayName = "Order Items"
+			show all rows from Order_Items    
+			(
+				Product
+				Quantity
+				Unit_Price as "Unit Price"
+				Amount
+				Order_Item_Code as "Order Item Code"
+			)
+
+		}
+		default list Orders
+		{
+			displayName = "Orders"
+			show all rows from Order    
+			(
+				Order_ID as "Order ID"
+				Customer
+				Order_Date as "Order Date"
+				Subtotal
+				Discount
+				Shipping_Charge as "Shipping Charge"
+				Grand_Total as "Grand Total"
+				Order_Status as "Order Status"
+				Order_Code as "Order Code"
+				custom action "Payment"
+				(
+	  			workflow = Payment
+				show action in edit record menu = true
+				column header = "Payment"
+				)
+			)
+
+		}
+		default list Payments
+		{
+			displayName = "Payments"
+			show all rows from Payment    
+			(
+				Order
+				Payable_Amount as "Payable Amount"
+				Paid_Amount as "Paid Amount"
+				Balance_Amount as "Balance Amount"
+				Payment_Method as "Payment Method"
+				Transaction_ID as "Transaction ID"
+				Payment_Date as "Payment Date"
+				Payment_Status as "Payment Status"
+				Payment_Code as "Payment Code"
+			)
+
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (Payment_Status == "Paid")
+				fields = [Payment_Code]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting"
+				{
+				condition = (Payment_Status == "Partially Paid")
+				fields = [Payment_Code]
+				format = "color:#333;background-color:#f1c40f;"
+				}
+				"New Formatting"
+				{
+				condition = (Payment_Status == "Pending")
+				fields = [Payment_Code]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list Shipping1
+		{
+			displayName = "Shipping"
+			show all rows from Shipping    
+			(
+				Order
+				Courier_Service as "Courier Service"
+				Tracking_Number as "Tracking Number"
+				Shipping_Date as "Shipping Date"
+				Expected_Delivery_Date as "Expected Delivery Date"
+				Actual_Delivery_Date as "Actual Delivery Date"
+				Shipping_Status as "Shipping Status"
+				Remarks
+				Shipping_Code as "Shipping Code"
+			)
+
+			conditional formatting
+			(
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "Delivered")
+				fields = [Order]
+				format = "color:#000000;background-color:#1bbc9b;"
+				}
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "Out for Delivery")
+				fields = [Order]
+				format = "color:#ffffff;background-color:#765f89;"
+				}
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "In Transit")
+				fields = [Order]
+				format = "color:#ffffff;background-color:#107c91;"
+				}
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "Shipped")
+				fields = [Order]
+				format = "color:#ffffff;background-color:#818c8e;"
+				}
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "Pending")
+				fields = [Order]
+				format = "color:#333;background-color:#f1c40f;"
+				}
+				"New Formatting"
+				{
+				condition = (Shipping_Status == "Returned")
+				fields = [Order]
+				format = "color:#ffffff;background-color:#e84c3d;"
+				}
+			)
+		}
+		default list Reviews
+		{
+			displayName = "Reviews"
+			show all rows from Review    
+			(
+				Order
+				Customer
+				Product
+				Rating
+				Review_Title as "Review Title"
+				Review_Description as "Review Description"
+				Review_Image as "Review Image"
+				Review_Date as "Review Date"
+				Review_Status as "Review Status"
+				Review_Code as "Review Code"
+			)
+
+		}
+		default list Sequence_Masters
+		{
+			displayName = "Sequence Masters"
+			show all rows from Sequence_Master    
+			(
+				Customer_Code as "Customer Code"
+				Customer_ID as "Customer ID"
+				Category_Code as "Category Code"
+				Category_ID as "Category ID"
+				Supplier_Code as "Supplier Code"
+				Supplier_ID as "Supplier ID"
+				Product_Code as "Product Code"
+				Product_ID as "Product ID"
+				Inventory_Code as "Inventory Code"
+				Inventory_ID as "Inventory ID"
+				Order_Item_Code as "Order Item Code"
+				Order_Item_ID as "Order Item ID"
+				Order_Code as "Order Code"
+				Order_ID as "Order ID"
+				Payment_Code as "Payment Code"
+				Payment_ID as "Payment ID"
+				Shipping_Code as "Shipping Code"
+				Shipping_ID as "Shipping ID"
+				Review_Code as "Review Code"
+				Review_ID as "Review ID"
+			)
+
+		}
+		list test
+		{
+			displayName = "test"
+			show all rows from Order    
+			(
+				Order_ID as "Order ID"
+				Customer
+				Order_Date as "Order Date"
+				Subtotal
+				Discount
+				Shipping_Charge as "Shipping Charge"
+				Grand_Total as "Grand Total"
+				Order_Status as "Order Status"
+				Order_Code as "Order Code"
+			)
+
+		}
+		kanban Inventory_Stock_Status
+		{
+			displayName = "Inventory Stock Status"
+			show all rows from Inventory    
+			(
+				Inventory_Code as "Inventory Code"
+				Product_Name as "Product"
+				Stock_Quantity as "Stock Quantity"
+				Reorder_Level as "Reorder Level"
+				Warehouse_Location as "Warehouse Location"
+				Last_Restocked_Date as "Last Restocked Date"
+				Stock_Status as "Stock Status"
+				Remarks
+				Product_Name.Product_Image as "Product Image"
+			)
+
+			options
+			(
+	 			display field = Stock_Status
+	 		)
+		}
+		list Low_Stock_Products
+		{
+			displayName = "Low Stock Products"
+			show all rows from Inventory  [Stock_Status == "Low Stock" || Stock_Status == "Out of Stock"]  
+			(
+				Inventory_Code as "Inventory Code"
+				Product_Name as "Product"
+				Stock_Quantity as "Stock Quantity"
+				Reorder_Level as "Reorder Level"
+				Warehouse_Location as "Warehouse Location"
+				Last_Restocked_Date as "Last Restocked Date"
+				Stock_Status as "Stock Status"
+				Remarks
+			)
+
+		}
+		kanban Payment_Status_Tracker
+		{
+			displayName = "Payment Status Tracker"
+			show all rows from Payment    
+			(
+				Payment_Code as "Payment Code"
+				Order
+				Payable_Amount as "Payable Amount"
+				Paid_Amount as "Paid Amount"
+				Balance_Amount as "Balance Amount"
+				Payment_Method as "Payment Method"
+				Transaction_ID as "Transaction ID"
+				Payment_Date as "Payment Date"
+				Payment_Status as "Payment Status"
+			)
+
+			options
+			(
+	 			display field = Payment_Status
+	 		)
+		}
+		calendar Delivery_Schedule
+		{
+			displayName = "Delivery Schedule"
+			show all rows from Shipping    
+			(
+				Shipping_Code as "Shipping Code"
+				Order
+				Courier_Service as "Courier Service"
+				Tracking_Number as "Tracking Number"
+				Shipping_Date as "Shipping Date"
+				Expected_Delivery_Date as "Expected Delivery Date"
+				Actual_Delivery_Date as "Actual Delivery Date"
+				Shipping_Status as "Shipping Status"
+				Remarks
+			)
+
+			options
+			(
+				display field = Shipping_Code
+				start date = Expected_Delivery_Date
+			)
+		}
+		timeline Shipping_Timeline
+		{
+			displayName = "Shipping Timeline"
+			show all rows from Shipping    
+			(
+				Shipping_Code as "Shipping Code"
+				Order
+				Courier_Service as "Courier Service"
+				Tracking_Number as "Tracking Number"
+				Shipping_Date as "Shipping Date"
+				Expected_Delivery_Date as "Expected Delivery Date"
+				Actual_Delivery_Date as "Actual Delivery Date"
+				Shipping_Status as "Shipping Status"
+				Remarks
+			)
+
+			options
+			(
+				display field = Shipping_Code
+				start date = Shipping_Date
+				end date = Expected_Delivery_Date
+			)
+		}
+		map Customer_Locations
+		{
+			displayName = "Customer Locations"
+			show all rows from Customer    
+			(
+				Customer_Code as "Customer Code"
+				Phone
+				(
+					displayformat = plainnumber
+				)
+				Gender
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Registration_Date as "Registration Date"
+				Customer 
+				Email
+				Date_of_Birth as "Date of Birth"
+				Customer_Type as "Type"
+				Status
+			)
+
+			options
+			(
+	 			display field = Address
+	 		)
+		}
+		spreadsheet Product_Price_List
+		{
+			displayName = "Product Price List"
+			show all rows from Product    
+			(
+				Product_Code as "Product Code"
+				Product_Name as "Product Name"
+				Product_SKU as "Product SKU"
+				Category
+				Supplier
+				Brand
+				Product_Description as "Product Description"
+				Product_Image as "Product Image"
+				Cost_Price as "Cost Price"
+				Selling_Price as "Selling Price"
+				Added_Date as "Added Date"
+				Product_Status as "Product Status"
+			)
+
+		}
+		pivotchart Monthly_Sales_Analysis
+		{
+			displayname = "Monthly Sales Analysis"
+			based on Autoview_1796882058508_Order
+				show all rows from Order
+				(
+			Order_ID  as "Order ID"
+			Customer 
+			Order_Date  as "Order Date"
+			Subtotal 
+			Discount 
+			Shipping_Charge  as "Shipping Charge"
+			Grand_Total  as "Grand Total"
+				)
+		}
+		pivottable Product_Wise_Sales
+		{
+			displayname = "Product Wise Sales"
+			based on Autoview_1796882261039_Order_Items
+				show all rows from Order_Items
+				(
+			Order_Item_Code  as "Order Item Code"
+			Product 
+			Quantity 
+			Unit_Price  as "Unit Price"
+			Amount 
+				)
+		}
+		pivotchart Customer_Rating_Analysis
+		{
+			displayname = "Customer Rating Analysis"
+			based on Autoview_1796884211097_Review
+				show all rows from Review
+				(
+			Order 
+			Customer 
+			Product 
+			Rating 
+			Review_Title  as "Review Title"
+			Review_Description  as "Review Description"
+			Review_Date  as "Review Date"
+				)
+		}
+	}
+	pages
+	{
+		page Admin_Panel
+		{
+			displayname = "Admin Panel"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget 1' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page Home
+		{
+			displayname = "Home"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page Product_Details
+		{
+			displayname = "Product Details"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page Shopping_Cart
+		{
+			displayname = "Shopping Cart"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page Checkout
+		{
+			displayname = "Checkout"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page My_Orders
+		{
+			displayname = "My Orders"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<widgets elementName='Widget' importedTemplate='true'/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Auto_Update_Stock_Status as "Auto Update Stock Status"
+			{
+				type =  form
+				form = Inventory
+
+				record event = on add or edit
+
+				on user input of Stock_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Stock_Quantity == 0)
+										{
+											input.Stock_Status = "Out of Stock";
+										}
+										else if(input.Stock_Quantity <= input.Reorder_Level)
+										{
+											input.Stock_Status = "Low Stock";
+										}
+										else
+										{
+											input.Stock_Status = "In Stock";
+										}
+						)
+					}
+				}
+
+			}
+			Auto_Fetch_Product_Price as "Auto Fetch Product Price"
+			{
+				type =  form
+				form = Order_Items
+
+				record event = on add or edit
+
+				on user input of Product
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Product != null)
+										{
+											productDetails = Product[ID == input.Product];
+											input.Unit_Price = productDetails.Selling_Price;
+										}
+										else
+										{
+											input.Unit_Price = null;
+										}
+						)
+					}
+				}
+
+			}
+			Fetch_Subform_Product_Pri as "Fetch Subform Product Price"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of Order_Items.Product
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Product != null)
+										{
+											productDetails = Product[ID == row.Product];
+											row.Unit_Price=productDetails.Selling_Price;
+										}
+										else
+										{
+											row.Unit_Price=null;
+										}
+						)
+					}
+				}
+
+			}
+			Calculate_Order_Subtotal as "Calculate Order Subtotal"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of Order_Items.Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											total = 0;
+										for each  item in input.Order_Items
+										{
+											total = total + ifnull(item.Quantity,0) * ifnull(item.Unit_Price,0);
+										}
+										input.Subtotal = total;
+						)
+					}
+				}
+
+			}
+			Auto_Fetch_Order_Amount as "Auto Fetch Order Amount"
+			{
+				type =  form
+				form = Payment
+
+				record event = on add or edit
+
+				on user input of Order
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Order != null)
+										{
+											orderDetails = Order[ID == input.Order];
+											input.Payable_Amount = orderDetails.Grand_Total;
+										}
+										else
+										{
+											input.Payable_Amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			Auto_Update_Payment_Statu as "Auto Update Payment Status"
+			{
+				type =  form
+				form = Payment
+
+				record event = on add or edit
+
+				on user input of Paid_Amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Paid_Amount == 0)
+										{
+											input.Payment_Status = "Pending";
+										}
+										else if(input.Paid_Amount >= input.Payable_Amount)
+										{
+											input.Payment_Status = "Paid";
+										}
+										else
+										{
+											input.Payment_Status = "Partially Paid";
+										}
+						)
+					}
+				}
+
+			}
+			Sync_Order_Status as "Sync Order Status"
+			{
+				type =  form
+				form = Shipping
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Order != null)
+										{
+											orderDetails = Order[ID == input.Order];
+											if(input.Shipping_Status == "Shipped" || input.Shipping_Status == "In Transit" || input.Shipping_Status == "Out for Delivery")
+											{
+												orderDetails.Order_Status="Shipped";
+											}
+											else if(input.Shipping_Status == "Delivered")
+											{
+												orderDetails.Order_Status="Delivered";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Calculate_Expected_Delive as "Calculate Expected Delivery Date"
+			{
+				type =  form
+				form = Shipping
+
+				record event = on add or edit
+
+				on user input of Shipping_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Shipping_Date != null)
+										{
+											input.Expected_Delivery_Date = input.Shipping_Date.addDay(7);
+										}
+										else
+										{
+											input.Expected_Delivery_Date = null;
+										}
+						)
+					}
+				}
+
+			}
+			Auto_Fetch_Review_Custome as "Auto Fetch Review Customer"
+			{
+				type =  form
+				form = Review
+
+				record event = on add or edit
+
+				on user input of Order
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Order != null)
+										{
+											orderDetails = Order[ID == input.Order];
+											input.Customer = orderDetails.Customer;
+										}
+										else
+										{
+											input.Customer = null;
+										}
+						)
+					}
+				}
+
+			}
+			Prevent_Duplicate_Reviews as "Prevent Duplicate Reviews"
+			{
+				type =  form
+				form = Review
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											existingReview = Review[Order == input.Order && Product == input.Product && ID != input.ID];
+										if(existingReview.count() > 0)
+										{
+											alert "You have already reviewed this product for this order.";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Customer as "Auto ID for Customer"
+			{
+				type =  form
+				form = Customer
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Customer_Code = get.Customer_Code + get.Customer_ID.toString("00");
+										disable Customer_Code;
+						)
+					}
+				}
+
+			}
+			update_ID as "update ID"
+			{
+				type =  form
+				form = Customer
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Customer_ID=get.Customer_ID + 1;
+						)
+					}
+				}
+
+			}
+			Update_Category_ID as "Update Category ID"
+			{
+				type =  form
+				form = Category
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Category_ID=get.Category_ID + 1;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Supplier as "Auto ID for Supplier"
+			{
+				type =  form
+				form = Supplier
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Supplier_Code = get.Supplier_Code + get.Supplier_ID.toString("00");
+										disable Supplier_Code;
+						)
+					}
+				}
+
+			}
+			Update_Supplier_ID as "Update Supplier ID"
+			{
+				type =  form
+				form = Supplier
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Supplier_ID=get.Supplier_ID + 1;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Category as "Auto ID for Category"
+			{
+				type =  form
+				form = Category
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Category_Code = get.Category_Code + get.Category_ID.toString("00");
+										disable Category_Code;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Product as "Auto ID for Product"
+			{
+				type =  form
+				form = Product
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Product_Code = get.Product_Code + get.Product_ID.toString("00");
+										disable Product_Code;
+						)
+					}
+				}
+
+			}
+			Update_Product_ID as "Update Product ID"
+			{
+				type =  form
+				form = Product
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Product_ID=get.Product_ID + 1;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Inventory as "Auto ID for Inventory"
+			{
+				type =  form
+				form = Inventory
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Inventory_Code = get.Inventory_Code + get.Inventory_ID.toString("00");
+										disable Inventory_Code;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Order as "Auto ID for Order"
+			{
+				type =  form
+				form = Order
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Order_Code = get.Order_Code + get.Order_ID.toString("00");
+										disable Order_Code;
+						)
+					}
+				}
+
+			}
+			Inventory_ID as "Inventory ID"
+			{
+				type =  form
+				form = Inventory
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Inventory_ID=get.Inventory_ID + 1;
+						)
+					}
+				}
+
+			}
+			Update_Order_ID as "Update Order ID"
+			{
+				type =  form
+				form = Order
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Order_ID=get.Order_ID + 1;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Payment as "Auto ID for Payment"
+			{
+				type =  form
+				form = Payment
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Payment_Code = get.Payment_Code + get.Payment_ID.toString("00");
+										disable Payment_Code;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Shipping as "Auto ID for Shipping"
+			{
+				type =  form
+				form = Shipping
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Shipping_Code = get.Shipping_Code + get.Shipping_ID.toString("00");
+										disable Shipping_Code;
+						)
+					}
+				}
+
+			}
+			Update_Review_ID as "Update Review ID"
+			{
+				type =  form
+				form = Review
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Shipping_ID=get.Shipping_ID + 1;
+						)
+					}
+				}
+
+			}
+			Update_Shipping_ID as "Update Shipping ID"
+			{
+				type =  form
+				form = Shipping
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Shipping_ID=get.Shipping_ID + 1;
+						)
+					}
+				}
+
+			}
+			Update_Payment_ID as "Update Payment ID"
+			{
+				type =  form
+				form = Payment
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Payment_ID=get.Payment_ID + 1;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Review as "Auto ID for Review"
+			{
+				type =  form
+				form = Review
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Review_Code = get.Review_Code + get.Review_ID.toString("00");
+										disable Review_Code;
+						)
+					}
+				}
+
+			}
+			Disable_Order_Item_Code as "Disable Order Item Code"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Order_Items.Order_Item_Code;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Order_Items as "Auto ID for Order Items"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										counter = get.Order_Item_ID;
+										for each  item in input.Order_Items
+										{
+											if(item.Order_Item_Code == null || item.Order_Item_Code == "")
+											{
+												item.Order_Item_Code=get.Order_Item_Code + counter.toString("00");
+												counter = counter + 1;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Update_Order_Item_ID as "Update Order Item ID"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										counter = get.Order_Item_ID;
+										for each  item in input.Order_Items
+										{
+											if(item.Order_Item_Code != null && item.Order_Item_Code != "")
+											{
+												item_number = item.Order_Item_Code.replaceAll(get.Order_Item_Code,"").toLong();
+												if(item_number >= counter)
+												{
+													counter = item_number + 1;
+												}
+											}
+										}
+										get.Order_Item_ID=counter;
+						)
+					}
+				}
+
+			}
+			Auto_ID_for_Order_Items1 as "Auto ID for Order Items"
+			{
+				type =  form
+				form = Order_Items
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										input.Order_Item_Code = get.Order_Item_Code + get.Order_Item_ID.toString("00");
+										disable Order_Item_Code;
+						)
+					}
+				}
+
+			}
+			Update_Order_Item_ID1 as "Update Order Item ID"
+			{
+				type =  form
+				form = Order_Items
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										get.Order_Item_ID=get.Order_Item_ID + 1;
+						)
+					}
+				}
+
+			}
+			Generate_First_Order_Item as "Generate First Order Item Code"
+			{
+				type =  form
+				form = Order
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										counter = get.Order_Item_ID;
+										for each  item in input.Order_Items
+										{
+											item.Order_Item_Code=get.Order_Item_Code + counter.toString("00");
+											counter = counter + 1;
+										}
+										disable Order_Items.Order_Item_Code;
+						)
+					}
+				}
+
+			}
+			Generate_New_Order_Item_C as "Generate New Order Item Code"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on add row of Order_Items
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get = Sequence_Master[ID != null];
+										counter = get.Order_Item_ID;
+										for each  item in input.Order_Items
+										{
+											if(item.Order_Item_Code != null && item.Order_Item_Code != "")
+											{
+												item_number = item.Order_Item_Code.replaceAll(get.Order_Item_Code,"").toLong();
+												if(item_number >= counter)
+												{
+													counter = item_number + 1;
+												}
+											}
+										}
+										row.Order_Item_Code=get.Order_Item_Code + counter.toString("00");
+										disable row.Order_Item_Code;
+						)
+					}
+				}
+
+			}
+			Send_Email as "Send Email"
+			{
+				type =  form
+				form = Product
+
+				record event = on add
+
+				on success
+				{
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			Payment as "Payment"
+			{
+				type =  functions
+				form = Order
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Payment?Order=" + input.ID,"popup window","height=1000,width=950");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+				ModulePermissions
+				{
+					Order
+					{
+						enabled= Create,Viewall,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Orders={"View"}
+							test={"View"}
+							Monthly_Sales_Analysis={"View"}
+						}
+					}
+					Payment
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Payments={"View"}
+							Payment_Status_Tracker={"View"}
+						}
+					}
+					Category
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Categories={"View"}
+						}
+					}
+					Sequence_Master
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Sequence_Masters={"View"}
+						}
+					}
+					Customer
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Customer_Locations={"View"}
+							Customers={"View"}
+						}
+					}
+					Order_Items
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Product_Wise_Sales={"View"}
+							Order_Items1={"View"}
+						}
+					}
+					Product
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Product_Price_List={"View"}
+							All_Products={"View"}
+						}
+					}
+					Supplier
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Suppliers={"View"}
+						}
+					}
+					Shipping
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Delivery_Schedule={"View"}
+							Shipping1={"View"}
+							Shipping_Timeline={"View"}
+						}
+					}
+					Review
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Customer_Rating_Analysis={"View"}
+							Reviews={"View"}
+						}
+					}
+					Inventory
+					{
+						enabled= Viewall 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Inventory_Stock_Status={"View"}
+							Low_Stock_Products={"View"}
+							All_Inventories={"View"}
+						}
+					}
+					Home
+					{
+						enabled = tab
+					}
+					Product_Details
+					{
+						enabled = tab
+					}
+					Shopping_Cart
+					{
+						enabled = tab
+					}
+					Checkout
+					{
+						enabled = tab
+					}
+					My_Orders
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Test"
+			{
+				name = "Test"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Test\n"
+				ModulePermissions
+				{
+					Order
+					{
+						allFieldsVisible= true 
+					}
+					Payment
+					{
+						allFieldsVisible= true 
+					}
+					Category
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Categories={"View","Edit","Delete"}
+						}
+					}
+					Sequence_Master
+					{
+						allFieldsVisible= true 
+					}
+					Customer
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Customer_Locations={"View"}
+							Customers={"View"}
+						}
+					}
+					Order_Items
+					{
+						allFieldsVisible= true 
+					}
+					Product
+					{
+						allFieldsVisible= true 
+					}
+					Supplier
+					{
+						allFieldsVisible= true 
+					}
+					Shipping
+					{
+						allFieldsVisible= true 
+					}
+					Review
+					{
+						allFieldsVisible= true 
+					}
+					Inventory
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Inventory_Stock_Status={"View"}
+							Low_Stock_Products={"View"}
+							All_Inventories={"View"}
+						}
+					}
+				}
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "EMS"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Category
+			{
+				label placement = left
+			}
+			form Customer
+			{
+				label placement = left
+			}
+			form Inventory
+			{
+				label placement = left
+			}
+			form Order
+			{
+				label placement = left
+			}
+			form Order_Items
+			{
+				label placement = left
+			}
+			form Payment
+			{
+				label placement = left
+			}
+			form Product
+			{
+				label placement = left
+			}
+			form Review
+			{
+				label placement = left
+			}
+			form Sequence_Master
+			{
+				label placement = left
+			}
+			form Shipping
+			{
+				label placement = left
+			}
+			form Supplier
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Customers
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer_Code as "Customer Code"
+								Customer
+								Email
+								Phone
+								Gender
+								Date_of_Birth as "Date of Birth"
+								Address
+								Customer_Type as "Type"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer
+								Email
+								Phone
+								Gender
+								Date_of_Birth as "Date of Birth"
+								Address
+								Customer_Type as "Type"
+								Registration_Date as "Registration Date"
+								Status
+								Customer_Code as "Customer Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Categories
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_Image as "Category Image"
+								Category_Code as "Category Code"
+								Category_Description as "Category Description"
+								Category_Name as "Category Name"
+								Created_Date as "Created Date"
+								Category_Status as "Category Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_Name as "Category Name"
+								Category_Description as "Category Description"
+								Category_Image as "Category Image"
+								Created_Date as "Created Date"
+								Category_Status as "Category Status"
+								Category_Code as "Category Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Suppliers
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Supplier_Code as "Supplier Code"
+								Company_Name as "Company Name"
+								Contact_Person as "Contact Person"
+								Email_Address as "Email Address"
+								Phone_Number1 as "Phone Number"
+								GST_Number as "GST Number"
+								Supplier_Address as "Supplier Address"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Company_Name as "Company Name"
+								Contact_Person as "Contact Person"
+								Email_Address as "Email Address"
+								Phone_Number1 as "Phone Number"
+								GST_Number as "GST Number"
+								Supplier_Address as "Supplier Address"
+								Supplier_Type as "Supplier Type"
+								Registration_Date as "Registration Date"
+								Supplier_Status as "Supplier Status"
+								Supplier_Code as "Supplier Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Products
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product_Code as "Product Code"
+								Product_Name as "Product Name"
+								Product_SKU as "Product SKU"
+								Category
+								Supplier
+								Brand
+								Product_Description as "Product Description"
+								Cost_Price as "Cost Price"
+								Selling_Price as "Selling Price"
+								Product_Image as "Product Image"
+								Product_Status as "Product Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product_Name as "Product Name"
+								Product_SKU as "Product SKU"
+								Category
+								Supplier
+								Brand
+								Product_Description as "Product Description"
+								Cost_Price as "Cost Price"
+								Selling_Price as "Selling Price"
+								Added_Date as "Added Date"
+								Product_Status as "Product Status"
+								Product_Image as "Product Image"
+								Product_Code as "Product Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Inventories
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Inventory_Code as "Inventory Code"
+								Product_Name as "Product"
+								Stock_Quantity as "Stock Quantity"
+								Reorder_Level as "Reorder Level"
+								Warehouse_Location as "Warehouse Location"
+								Last_Restocked_Date as "Last Restocked Date"
+								Stock_Status as "Stock Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product_Name as "Product"
+								Stock_Quantity as "Stock Quantity"
+								Reorder_Level as "Reorder Level"
+								Warehouse_Location as "Warehouse Location"
+								Last_Restocked_Date as "Last Restocked Date"
+								Stock_Status as "Stock Status"
+								Remarks
+								Inventory_Code as "Inventory Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Order_Items1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order_Item_Code as "Order Item Code"
+								Product
+								Quantity
+								Unit_Price as "Unit Price"
+								Amount
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product
+								Quantity
+								Unit_Price as "Unit Price"
+								Amount
+								Order_Item_Code as "Order Item Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Orders
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								"Payment"
+								Order_ID as "Order ID"
+								Customer
+								Order_Date as "Order Date"
+								Subtotal
+								Discount
+								Shipping_Charge as "Shipping Charge"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order_ID as "Order ID"
+								Customer
+								Order_Date as "Order Date"
+								Subtotal
+								Discount
+								Shipping_Charge as "Shipping Charge"
+								Grand_Total as "Grand Total"
+								Order_Status as "Order Status"
+								Order_Code as "Order Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Payments
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Payment_Code as "Payment Code"
+								Order
+								Payable_Amount as "Payable Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Method as "Payment Method"
+								Transaction_ID as "Transaction ID"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order
+								Payable_Amount as "Payable Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Method as "Payment Method"
+								Transaction_ID as "Transaction ID"
+								Payment_Date as "Payment Date"
+								Payment_Status as "Payment Status"
+								Payment_Code as "Payment Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Shipping1
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order
+								Courier_Service as "Courier Service"
+								Tracking_Number as "Tracking Number"
+								Shipping_Date as "Shipping Date"
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Actual_Delivery_Date as "Actual Delivery Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order
+								Courier_Service as "Courier Service"
+								Tracking_Number as "Tracking Number"
+								Shipping_Date as "Shipping Date"
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Actual_Delivery_Date as "Actual Delivery Date"
+								Shipping_Status as "Shipping Status"
+								Remarks
+								Shipping_Code as "Shipping Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Reviews
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Review_Code as "Review Code"
+								Order
+								Customer
+								Product
+								Rating
+								Review_Title as "Review Title"
+								Review_Description as "Review Description"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order
+								Customer
+								Product
+								Rating
+								Review_Title as "Review Title"
+								Review_Description as "Review Description"
+								Review_Image as "Review Image"
+								Review_Date as "Review Date"
+								Review_Status as "Review Status"
+								Review_Code as "Review Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Sequence_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer_Code as "Customer Code"
+								Customer_ID as "Customer ID"
+								Category_Code as "Category Code"
+								Category_ID as "Category ID"
+								Supplier_Code as "Supplier Code"
+								Supplier_ID as "Supplier ID"
+								Product_Code as "Product Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer_Code as "Customer Code"
+								Customer_ID as "Customer ID"
+								Category_Code as "Category Code"
+								Category_ID as "Category ID"
+								Supplier_Code as "Supplier Code"
+								Supplier_ID as "Supplier ID"
+								Product_Code as "Product Code"
+								Product_ID as "Product ID"
+								Inventory_Code as "Inventory Code"
+								Inventory_ID as "Inventory ID"
+								Order_Item_Code as "Order Item Code"
+								Order_Item_ID as "Order Item ID"
+								Order_Code as "Order Code"
+								Order_ID as "Order ID"
+								Payment_Code as "Payment Code"
+								Payment_ID as "Payment ID"
+								Shipping_Code as "Shipping Code"
+								Shipping_ID as "Shipping ID"
+								Review_Code as "Review Code"
+								Review_ID as "Review ID"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report test
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order_ID as "Order ID"
+								Customer
+								Order_Date as "Order Date"
+								Subtotal
+								Discount
+								Shipping_Charge as "Shipping Charge"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Order_ID as "Order ID"
+								Customer
+								Order_Date as "Order Date"
+								Subtotal
+								Discount
+								Shipping_Charge as "Shipping Charge"
+								Grand_Total as "Grand Total"
+								Order_Status as "Order Status"
+								Order_Code as "Order Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Inventory_Stock_Status
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 3
+						datablock1
+						(
+							layout type = 7
+							fields
+							(
+								Product_Name.Product_Image as "Product Image"
+								Inventory_Code as "Inventory Code"
+								Product_Name as "Product"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Inventory_Code as "Inventory Code"
+								Product_Name as "Product"
+								Stock_Quantity as "Stock Quantity"
+								Reorder_Level as "Reorder Level"
+								Warehouse_Location as "Warehouse Location"
+								Last_Restocked_Date as "Last Restocked Date"
+								Stock_Status as "Stock Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Low_Stock_Products
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Inventory_Code as "Inventory Code"
+								Product_Name as "Product"
+								Stock_Quantity as "Stock Quantity"
+								Reorder_Level as "Reorder Level"
+								Warehouse_Location as "Warehouse Location"
+								Last_Restocked_Date as "Last Restocked Date"
+								Stock_Status as "Stock Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Inventory_Code as "Inventory Code"
+								Product_Name as "Product"
+								Stock_Quantity as "Stock Quantity"
+								Reorder_Level as "Reorder Level"
+								Warehouse_Location as "Warehouse Location"
+								Last_Restocked_Date as "Last Restocked Date"
+								Stock_Status as "Stock Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Payment_Status_Tracker
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = 4
+							fields
+							(
+								Payment_Code as "Payment Code"
+								Order
+								Payable_Amount as "Payable Amount"
+								Payment_Method as "Payment Method"
+								Payment_Date as "Payment Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Payment_Code as "Payment Code"
+								Order
+								Payable_Amount as "Payable Amount"
+								Paid_Amount as "Paid Amount"
+								Balance_Amount as "Balance Amount"
+								Payment_Method as "Payment Method"
+								Transaction_ID as "Transaction ID"
+								Payment_Date as "Payment Date"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Delivery_Schedule
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = 4
+							fields
+							(
+								Shipping_Code as "Shipping Code"
+								Order
+								Courier_Service as "Courier Service"
+								Tracking_Number as "Tracking Number"
+								Shipping_Status as "Shipping Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Shipping_Code as "Shipping Code"
+								Order
+								Courier_Service as "Courier Service"
+								Tracking_Number as "Tracking Number"
+								Shipping_Date as "Shipping Date"
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Actual_Delivery_Date as "Actual Delivery Date"
+								Shipping_Status as "Shipping Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Shipping_Timeline
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Shipping_Code as "Shipping Code"
+								Order
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Shipping_Code as "Shipping Code"
+								Order
+								Courier_Service as "Courier Service"
+								Tracking_Number as "Tracking Number"
+								Shipping_Date as "Shipping Date"
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Actual_Delivery_Date as "Actual Delivery Date"
+								Shipping_Status as "Shipping Status"
+								Remarks
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Customer_Locations
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = 4
+							fields
+							(
+								Customer_Code as "Customer Code"
+								Customer
+								Phone
+								Email
+								Status
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer_Code as "Customer Code"
+								Phone
+								Gender
+								Address
+								Registration_Date as "Registration Date"
+								Customer
+								Email
+								Date_of_Birth as "Date of Birth"
+								Customer_Type as "Type"
+								Status
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Product_Price_List
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -3
+						datablock1
+						(
+							layout type = -3
+							fields
+							(
+								Product_Code as "Product Code"
+								Product_Name as "Product Name"
+								Product_SKU as "Product SKU"
+								Category
+								Supplier
+								Brand
+								Product_Description as "Product Description"
+								Product_Image as "Product Image"
+								Cost_Price as "Cost Price"
+								Selling_Price as "Selling Price"
+								Added_Date as "Added Date"
+								Product_Status as "Product Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product_Code as "Product Code"
+								Product_Name as "Product Name"
+								Product_SKU as "Product SKU"
+								Category
+								Supplier
+								Brand
+								Product_Description as "Product Description"
+								Product_Image as "Product Image"
+								Cost_Price as "Cost Price"
+								Selling_Price as "Selling Price"
+								Added_Date as "Added Date"
+								Product_Status as "Product Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				form  Supplier
+				{
+					icon = "food-moka"
+				}
+				form  Category
+				{
+					icon = "education-school"
+				}
+				form  Product
+				{
+					icon = "tech-2-pci-card"
+				}
+				form  Inventory
+				{
+					icon = "shopping-stock"
+				}
+				form  Order_Items
+				{
+					icon = "shopping-cart-simple"
+				}
+				form  Order
+				{
+					icon = "shopping-delivery-fast"
+				}
+				form  Payment
+				{
+					icon = "shopping-receipt"
+				}
+				form  Shipping
+				{
+					icon = "transportation-boat-front"
+				}
+				form  Review
+				{
+					icon = "education-board-51"
+				}
+				report test
+				{
+					icon = "shopping-delivery-fast"
+				}
+				form  Sequence_Master
+				{
+					icon = "sport-crown"
+				}
+				form  Customer
+				{
+					icon = "business-business-contact-89"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Menu
+				{
+					displayname = "Menu"
+					icon = "ui-2-hourglass"
+					report Customers
+					{
+						icon = "tech-desktop"
+					}
+					report Categories
+					{
+						icon = "tech-desktop"
+					}
+					report Suppliers
+					{
+						icon = "tech-desktop"
+					}
+					report All_Products
+					{
+						icon = "tech-desktop"
+					}
+					report All_Inventories
+					{
+						icon = "tech-desktop"
+					}
+					report Order_Items1
+					{
+						icon = "tech-desktop"
+					}
+					report Orders
+					{
+						icon = "tech-desktop"
+					}
+					report Payments
+					{
+						icon = "tech-desktop"
+					}
+					report Shipping1
+					{
+						icon = "tech-desktop"
+					}
+					report Reviews
+					{
+						icon = "tech-desktop"
+					}
+					report Sequence_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Report
+				{
+					displayname = "Report"
+					icon = "education-board-51"
+ 
+					report Monthly_Sales_Analysis
+					{
+						icon = "shopping-delivery-fast"
+					}
+					report Product_Price_List
+					{
+						icon = "tech-2-pci-card"
+					}
+ 
+					report Product_Wise_Sales
+					{
+						icon = "shopping-cart-simple"
+					}
+					report Inventory_Stock_Status
+					{
+						icon = "shopping-stock"
+					}
+					report Low_Stock_Products
+					{
+						icon = "shopping-stock"
+					}
+					report Payment_Status_Tracker
+					{
+						icon = "shopping-receipt"
+					}
+					report Delivery_Schedule
+					{
+						icon = "transportation-boat-front"
+					}
+					report Shipping_Timeline
+					{
+						icon = "transportation-boat-front"
+					}
+					report Customer_Locations
+					{
+						icon = "business-business-contact-89"
+					}
+ 
+					report Customer_Rating_Analysis
+					{
+						icon = "education-board-51"
+					}
+				}
+				section Admin_Panel
+				{
+					displayname = "Admin Panel"
+					icon = "education-board-51"
+					page Admin_Panel
+					{
+						icon = "education-board-51"
+					}
+					page Home
+					{
+						icon = "users-2-home"
+					}
+					page Product_Details
+					{
+						icon = "users-2-contacts-44"
+					}
+					page Shopping_Cart
+					{
+						icon = "shopping-mobile-cart"
+					}
+					page Checkout
+					{
+						icon = "shopping-mobile-cart"
+					}
+					page My_Orders
+					{
+						icon = "shopping-list"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			layout
+			{
+				theme = "theme_8"
+			}
+			font = "lato"
+			color options
+			{
+				color = "12"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		reports
+		{
+			report Categories
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 3
+						datablock1
+						(
+							layout type = 7
+							fields
+							(
+								Category_Image as "Category Image"
+								Category_Code as "Category Code"
+								Category_Description as "Category Description"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on tap
+						(
+							View Record 
+    					)
+						on long press
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_Name as "Category Name"
+								Category_Description as "Category Description"
+								Category_Image as "Category Image"
+								Created_Date as "Created Date"
+								Category_Status as "Category Status"
+								Category_Code as "Category Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+	reports configuration
+	{
+	
+		Version = 2000058170033
+		Key     = "FmmHwOZkyDbNN63CwWDMHP4yMWjXP17nfuuq1BUhaHbEjaDypDu944r0vQJY6R05eN8AJYTxJ9SaEaWbpvfUFkRDuhnrzpvUMACA"
+	}
+}
